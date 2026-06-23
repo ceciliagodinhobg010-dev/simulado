@@ -1,0 +1,33 @@
+
+<%-include('../cabecalho.ejs')%>
+ <header>
+        <h3>Editar Seleção</h3>
+      </header>
+      <div class="content">
+        <form id="form-selecao" method="post" autocomplete="off" >
+          <div class="grid">
+            <div>
+              <label for="pais">País</label>
+              <input id="pais" value="<%=selecao.pais%>" name="pais" type="text" placeholder="Ex: Brasil" required>
+            </div>
+            <div>
+              <label for="cores">Cores</label>
+              <input id="cores" value="<%=selecao.cores%>" name="cores" type="text" placeholder="Ex: Amarelo, Azul" required>
+            </div>
+            <div>
+              <label for="continente">Continente</label>
+              <input id="continente" value="<%=selecao.continente%>" name="continente" type="text" placeholder="Ex: América do Sul" required>
+            </div>
+            <div>
+              <label for="titulos">Títulos Mundiais</label>
+              <input id="titulos" value="<%=selecao.titulos%>" name="titulos" type="number" placeholder="Ex: 5" required>
+            </div>
+           <div class="field-help">Os campos com * são obrigatórios.</div>
+          <footer>
+            <a type="button" class="btn ghost" id="btn-cancelar" href="/selecao/lst">Cancelar</a>
+            <button type="submit" class="btn primary">Editar Seleção</button>
+          </footer>
+        </form>
+      </div>
+
+  <%-include('../rodape.ejs')%>

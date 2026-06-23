@@ -1,0 +1,42 @@
+<%- include('../cabecalho.ejs')%>
+
+    <main class="container">
+        <div class="page-header">
+            <h2>Lista de Seleções</h2>
+            <a href="/selecao/add" class="btn btn-success">+ Nova Seleção</a>
+        </div>
+        <form method="post">
+        <input type="text" name="pesquisar" placeholder="Pesquisar por título">
+        <input type="submit" value="Buscar">
+        </form> 
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>País</th>
+                        <th>Cores</th>
+                        <th>Continente</th>
+                        <th>Títulos Mundiais</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <%selecoes.forEach(selecao => {%>
+                    <tr>
+                        <td><%=selecao.pais%></td>
+                        <td><%=selecao.cores%></td>
+                        <td><%=selecao.continente%></td>
+                        <td><%=selecao.titulos%></td>
+                        <td>
+                            <a href="/selecao/del/<%=selecao.id%>" class="link">EXCLUIR</a>
+                            <a href="/selecao/edt/<%=selecao.id%>" class="link">EDITAR</a>
+                        </td>
+                    </tr>
+                    <%})%>
+                    
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+<%- include('../rodape.ejs')%>
